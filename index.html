@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="JobConnect - Premium Job Search Platform connecting top talent with leading employers.">
+    <title>JobConnect | Premium Job Search Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel" data-type="module">
+        // ==================== DATA ====================
+        const jobsDatabase = [
+            {
+                id: 1,
+                title: "Senior Frontend Developer",
+                company: "TechFlow Solutions",
+                companyLogo: "TF",
+                location: "San Francisco, CA",
+                type: "Full-time",
+                remote: true,
+                salary: "$120K - $160K",
+                salaryMin: 120000,
+                salaryMax: 160000,
+                experience: "5+ years",
+                category: "Engineering",
+                skills: ["React", "TypeScript", "Node.js", "GraphQL"],
+                description: "We're looking for an experienced Frontend Developer to join our growing team.",
+                requirements: ["5+ years of experience with React", "Strong TypeScript skills", "Experience with GraphQL"],
+                responsibilities: ["Design and implement new features", "Write clean code", "Mentor junior developers"],
+                benefits: ["Competitive salary", "Health insurance", "Remote-friendly"],
+                posted: "2 days ago",
+                postedDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+                badge: "featured",
+                applicants: 45,
+                status: "active"
+            },
+            {
+                id: 2,
+                title: "Product Designer",
+                company: "DesignHub Co",
+                companyLogo: "DH",
+                location: "New York, NY",
+                type: "Full-time",
+                remote: false,
+                salary: "$90K - $130K",
+                salaryMin: 90000,
+                salaryMax: 130000,
+                experience: "3+ years",
+                category: "Design",
+                skills: ["Figma", "UI/UX", "Prototyping", "User Research"],
+                description: "Join our design team to create beautiful user experiences.",
+                requirements: ["3+ years of product design experience", "Proficiency in Figma", "Strong portfolio"],
+                responsibilities: ["Design user interfaces", "Create prototypes", "Conduct user research"],
+                benefits: ["Unlimited PTO", "Health benefits", "Learning stipend"],
+                posted: "1 week ago",
+                postedDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+                badge: "new",
+                applicants: 78,
+                status: "active"
+            },
+            {
+                id: 3,
+                title: "Backend Engineer",
+                company: "CloudScale Inc",
+                companyLogo: "CS",
+                location: "Austin, TX",
+                type: "Full-time",
+                remote: true,
+                salary: "$130K - $180K",
+                salaryMin: 130000,
+                salaryMax: 180000,
+                experience: "4+ years",
+                category: "Engineering",
+                skills: ["Python", "AWS", "Kubernetes", "PostgreSQL"],
+                description: "Build scalable backend systems for our cloud platform.",
+                requirements: ["4+ years backend experience", "Strong Python skills", "AWS expertise"],
+                responsibilities: ["Design scalable services", "Optimize performance", "Write documentation"],
+                benefits: ["Top-tier compensation", "Remote-first", "Stock options"],
+                posted: "3 days ago",
+                postedDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000),
+                badge: "urgent",
+                applicants: 32,
+                status: "active"
+            },
+            {
+                id: 4,
+                title: "DevOps Engineer",
+                company: "InfraCore Systems",
+                companyLogo: "IC",
+                location: "Seattle, WA",
+                type: "Full-time",
+                remote: true,
+                salary: "$140K - $190K",
+                salaryMin: 140000,
+                salaryMax: 190000,
+                experience: "5+ years",
+                category: "Engineering",
+                skills: ["Docker", "Terraform", "CI/CD", "Linux"],
+                description: "Lead our infrastructure team and scale our systems.",
+                requirements: ["5+ years DevOps experience", "Docker and Kubernetes expertise", "Terraform knowledge"],
+                responsibilities: ["Design cloud infrastructure", "Implement automation", "Lead incident response"],
+                benefits: ["Industry-leading salary", "Flexible schedule", "Conference budget"],
+                posted: "5 days ago",
+                postedDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000),
+                badge: "remote",
+                applicants: 28,
+                status: "active"
+            },
+            {
+                id: 5,
+                title: "Marketing Manager",
+                company: "GrowthLabs",
+                companyLogo: "GL",
+                location: "Los Angeles, CA",
+                type: "Full-time",
+                remote: false,
+                salary: "$85K - $120K",
+                salaryMin: 85000,
+                salaryMax: 120000,
+                experience: "4+ years",
+                category: "Marketing",
+                skills: ["Digital Marketing", "SEO", "Analytics", "Content Strategy"],
+                description: "Drive our marketing strategy and reach new audiences.",
+                requirements: ["4+ years marketing experience", "Data-driven mindset", "SEO expertise"],
+                responsibilities: ["Develop marketing strategies", "Manage campaigns", "Analyze performance"],
+                benefits: ["Competitive salary", "Performance bonuses", "Creative environment"],
+                posted: "1 day ago",
+                postedDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000),
+                badge: "featured",
+                applicants: 56,
+                status: "active"
+            },
+            {
+                id: 6,
+                title: "Data Scientist",
+                company: "DataMind AI",
+                companyLogo: "DM",
+                location: "Boston, MA",
+                type: "Full-time",
+                remote: true,
+                salary: "$125K - $170K",
+                salaryMin: 125000,
+                salaryMax: 170000,
+                experience: "3+ years",
+                category: "Data Science",
+                skills: ["Python", "Machine Learning", "SQL", "TensorFlow"],
+                description: "Apply machine learning to solve complex business problems.",
+                requirements: ["3+ years data science experience", "Strong Python skills", "ML expertise"],
+                responsibilities: ["Develop ML models", "Analyze datasets", "Present findings"],
+                benefits: ["Competitive compensation", "Research opportunities", "Flexible work"],
+                posted: "4 days ago",
+                postedDate: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000),
+                badge: "new",
+                applicants: 89,
+                status: "active"
+            }
+        ];
+
+        const categories = ["All Categories", "Engineering", "Design", "Marketing", "Sales", "Data Science", "Human Resources", "Finance"];
+        const jobTypes = ["All Types", "Full-time", "Part-time", "Contract", "Internship"];
+        const locations = ["All Locations", "San Francisco, CA", "New York, NY", "Austin, TX", "Seattle, WA", "Los Angeles, CA", "Boston, MA", "Remote"];
+
+        const seekerApplications = [
+            { id: 1, jobId: 1, job: jobsDatabase[0], appliedDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000), status: "reviewed" },
+            { id: 2, jobId: 3, job: jobsDatabase[2], appliedDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), status: "pending" },
+            { id: 3, jobId: 6, job: jobsDatabase[5], appliedDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000), status: "accepted" }
+        ];
+
+        const applicationsDatabase = [
+            { id: 1, jobId: 1, applicantName: "John Smith", email: "john@email.com", appliedDate: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000), status: "pending" },
+            { id: 2, jobId: 1, applicantName: "Sarah Johnson", email: "sarah@email.com", appliedDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000), status: "reviewed" },
+            { id: 3, jobId: 2, applicantName: "Michael Chen", email: "michael@email.com", appliedDate: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000), status: "accepted" }
+        ];
+
+        const recruiterJobs = [
+            { ...jobsDatabase[0], recruiterStats: { views: 1250, applications: 45 } },
+            { ...jobsDatabase[2], recruiterStats: { views: 890, applications: 32 } }
+        ];
+
+        // ==================== COMPONENTS ====================
+
+        // Navbar Component
+        const Navbar = ({ userType, setUserType, currentPage, setCurrentPage }) => {
+            const [scrolled, setScrolled] = React.useState(false);
+
+            React.useEffect(() => {
+                const handleScroll = () => setScrolled(window.scrollY > 20);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const navLinks = userType === 'recruiter'
+                ? [{ id: 'home', label: 'Home' }, { id: 'jobs', label: 'Browse Jobs' }, { id: 'dashboard', label: 'Dashboard' }, { id: 'post-job', label: 'Post Job' }]
+                : [{ id: 'home', label: 'Home' }, { id: 'jobs', label: 'Find Jobs' }, { id: 'dashboard', label: 'My Applications' }];
+
+            return (
+                <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+                    <div className="navbar-container">
+                        <a href="#" className="navbar-logo" onClick={() => setCurrentPage('home')}>
+                            <svg viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="10" fill="url(#lg)" /><path d="M12 14h16v3H12v-3zM12 20h12v3H12v-3zM12 26h16v3H12v-3z" fill="white" /><defs><linearGradient id="lg" x1="0" y1="0" x2="40" y2="40"><stop stopColor="#2563eb" /><stop offset="1" stopColor="#1d4ed8" /></linearGradient></defs></svg>
+                            JobConnect
+                        </a>
+                        <div className="navbar-nav">
+                            {navLinks.map(link => (
+                                <a key={link.id} href="#" className={`nav-link ${currentPage === link.id ? 'active' : ''}`}
+                                    onClick={(e) => { e.preventDefault(); setCurrentPage(link.id); }}>{link.label}</a>
+                            ))}
+                        </div>
+                        <div className="navbar-actions">
+                            <div className="user-type-toggle">
+                                <button className={`toggle-btn ${userType === 'seeker' ? 'active' : ''}`} onClick={() => setUserType('seeker')}>Job Seeker</button>
+                                <button className={`toggle-btn ${userType === 'recruiter' ? 'active' : ''}`} onClick={() => setUserType('recruiter')}>Recruiter</button>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            );
+        };
+
+        // Hero Component
+        const Hero = ({ userType, onSearch, setCurrentPage }) => {
+            const [searchTerm, setSearchTerm] = React.useState('');
+            const [location, setLocation] = React.useState('');
+
+            const handleSearch = (e) => {
+                e.preventDefault();
+                onSearch({ searchTerm, location });
+                setCurrentPage('jobs');
+            };
+
+            return (
+                <section className="hero">
+                    <div className="floating-cards">
+                        <div className="floating-card"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4z" /></svg></div>
+                        <div className="floating-card"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" /></svg></div>
+                        <div className="floating-card"><svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12 5.9c1.16 0 2.1.94 2.1 2.1s-.94 2.1-2.1 2.1S9.9 9.16 9.9 8s.94-2.1 2.1-2.1m0 9c2.97 0 6.1 1.46 6.1 2.1v1.1H5.9V17c0-.64 3.13-2.1 6.1-2.1M12 4C9.79 4 8 5.79 8 8s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 9c-2.67 0-8 1.34-8 4v3h16v-3c0-2.66-5.33-4-8-4z" /></svg></div>
+                    </div>
+                    <div className="container">
+                        <div className="hero-content">
+                            <div className="hero-badge"><span className="hero-badge-dot"></span>{userType === 'recruiter' ? 'Find Top Talent Today' : '10,000+ Jobs Available'}</div>
+                            <h1 className="hero-title">{userType === 'recruiter' ? <>Hire the <span>Best Talent</span> for Your Team</> : <>Find Your <span>Dream Job</span> Today</>}</h1>
+                            <p className="hero-subtitle">{userType === 'recruiter' ? 'Connect with qualified candidates and build your dream team.' : 'Discover thousands of job opportunities from top companies.'}</p>
+                            <div className="hero-search">
+                                <form className="search-form" onSubmit={handleSearch}>
+                                    <div className="search-input-group">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" /></svg>
+                                        <input type="text" placeholder="Job title or keyword" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} />
+                                    </div>
+                                    <div className="search-divider"></div>
+                                    <div className="search-input-group">
+                                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" /></svg>
+                                        <select value={location} onChange={(e) => setLocation(e.target.value)}>
+                                            {locations.map(loc => <option key={loc} value={loc === 'All Locations' ? '' : loc}>{loc}</option>)}
+                                        </select>
+                                    </div>
+                                    <button type="submit" className="search-btn">Search Jobs</button>
+                                </form>
+                            </div>
+                            <div className="hero-stats">
+                                <div className="stat-item"><div className="stat-number">10K+</div><div className="stat-label">Active Jobs</div></div>
+                                <div className="stat-item"><div className="stat-number">8K+</div><div className="stat-label">Companies</div></div>
+                                <div className="stat-item"><div className="stat-number">50K+</div><div className="stat-label">Job Seekers</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // JobCard Component
+        const JobCard = ({ job, onClick }) => {
+            const getBadgeClass = (badge) => {
+                switch (badge) { case 'featured': return 'badge-featured'; case 'urgent': return 'badge-urgent'; case 'new': return 'badge-new'; case 'remote': return 'badge-remote'; default: return ''; }
+            };
+            return (
+                <div className="job-card" onClick={() => onClick(job)}>
+                    <div className="job-card-header">
+                        <div className="company-logo">{job.companyLogo}</div>
+                        <div className="job-info"><h3 className="job-title">{job.title}</h3><p className="company-name">{job.company}</p></div>
+                        {job.badge && <span className={`job-badge ${getBadgeClass(job.badge)}`}>{job.badge}</span>}
+                    </div>
+                    <div className="job-meta">
+                        <span className="job-meta-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" /></svg>{job.location}</span>
+                        <span className="job-meta-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 6h-4V4c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zM10 4h4v2h-4V4z" /></svg>{job.type}</span>
+                        {job.remote && <span className="job-meta-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" /></svg>Remote</span>}
+                    </div>
+                    <div className="job-tags">{job.skills.slice(0, 4).map(skill => <span key={skill} className="job-tag">{skill}</span>)}</div>
+                    <div className="job-card-footer"><span className="job-salary">{job.salary}</span><span className="job-posted">{job.posted}</span></div>
+                </div>
+            );
+        };
+
+        // JobList Component
+        const JobList = ({ jobs, onJobClick, filters, onFilterChange }) => {
+            const filteredJobs = jobs.filter(job => {
+                if (filters.searchTerm && !job.title.toLowerCase().includes(filters.searchTerm.toLowerCase()) && !job.company.toLowerCase().includes(filters.searchTerm.toLowerCase())) return false;
+                if (filters.location && job.location !== filters.location) return false;
+                if (filters.category && job.category !== filters.category) return false;
+                if (filters.remote && !job.remote) return false;
+                return true;
+            });
+
+            return (
+                <section className="section" style={{ paddingTop: '120px' }}>
+                    <div className="container">
+                        <div className="section-header"><h2 className="section-title">Available Opportunities</h2><p className="section-subtitle">{filteredJobs.length} jobs found</p></div>
+                        <div className="filters-bar">
+                            <div className="filter-group">
+                                <label className="filter-label">Category:</label>
+                                <select className="filter-select" value={filters.category || ''} onChange={(e) => onFilterChange({ ...filters, category: e.target.value })}>
+                                    {categories.map(cat => <option key={cat} value={cat === 'All Categories' ? '' : cat}>{cat}</option>)}
+                                </select>
+                            </div>
+                            <div className="filter-group">
+                                <label className="filter-label">Location:</label>
+                                <select className="filter-select" value={filters.location || ''} onChange={(e) => onFilterChange({ ...filters, location: e.target.value })}>
+                                    {locations.map(loc => <option key={loc} value={loc === 'All Locations' ? '' : loc}>{loc}</option>)}
+                                </select>
+                            </div>
+                            <div className="filter-group">
+                                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+                                    <input type="checkbox" checked={filters.remote || false} onChange={(e) => onFilterChange({ ...filters, remote: e.target.checked })} style={{ width: '16px', height: '16px' }} />
+                                    <span className="filter-label" style={{ marginBottom: 0 }}>Remote Only</span>
+                                </label>
+                            </div>
+                            {(filters.category || filters.location || filters.remote || filters.searchTerm) && <button className="btn btn-ghost btn-sm" onClick={() => onFilterChange({})}>Clear Filters</button>}
+                        </div>
+                        <div className="jobs-grid">{filteredJobs.map(job => <JobCard key={job.id} job={job} onClick={onJobClick} />)}</div>
+                    </div>
+                </section>
+            );
+        };
+
+        // JobDetails Component
+        const JobDetails = ({ job, onBack, userType, onApply }) => {
+            const [showModal, setShowModal] = React.useState(false);
+            const [form, setForm] = React.useState({ name: '', email: '', coverLetter: '' });
+
+            const handleSubmit = (e) => { e.preventDefault(); onApply(job.id, form); setShowModal(false); setForm({ name: '', email: '', coverLetter: '' }); };
+
+            return (
+                <div className="job-details-page">
+                    <div className="job-details-header">
+                        <div className="container">
+                            <button className="back-btn" onClick={onBack}><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" /></svg>Back to Jobs</button>
+                            <div className="job-details-title-section">
+                                <div className="job-details-logo">{job.companyLogo}</div>
+                                <div className="job-details-info">
+                                    <h1>{job.title}</h1>
+                                    <p className="job-details-company">{job.company}</p>
+                                    <div className="job-details-meta">
+                                        <span className="job-details-meta-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" /></svg>{job.location}</span>
+                                        <span className="job-details-meta-item">{job.type}</span>
+                                        <span className="job-details-meta-item">{job.experience}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="job-details-content">
+                        <div className="container">
+                            <div className="job-details-grid">
+                                <div className="job-description">
+                                    <h2>About This Role</h2><p>{job.description}</p>
+                                    <h2 style={{ marginTop: '32px' }}>Requirements</h2><ul>{job.requirements.map((r, i) => <li key={i}>{r}</li>)}</ul>
+                                    <h2 style={{ marginTop: '32px' }}>Responsibilities</h2><ul>{job.responsibilities.map((r, i) => <li key={i}>{r}</li>)}</ul>
+                                    <h2 style={{ marginTop: '32px' }}>Skills</h2><div className="job-tags" style={{ marginTop: '16px' }}>{job.skills.map(s => <span key={s} className="job-tag">{s}</span>)}</div>
+                                </div>
+                                <div className="job-sidebar">
+                                    <div className="apply-card">
+                                        <h3>Salary Range</h3><div className="salary-range">{job.salary}</div>
+                                        {userType === 'seeker' && <button className="btn btn-primary apply-btn" onClick={() => setShowModal(true)}>Apply Now</button>}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {showModal && (
+                        <div className="modal-overlay" onClick={() => setShowModal(false)}>
+                            <div className="modal" onClick={e => e.stopPropagation()}>
+                                <div className="modal-header"><h3 className="modal-title">Apply for {job.title}</h3><button className="modal-close" onClick={() => setShowModal(false)}>✕</button></div>
+                                <form onSubmit={handleSubmit}>
+                                    <div className="modal-body">
+                                        <div className="form-group"><label className="form-label">Full Name *</label><input type="text" className="form-input" required value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></div>
+                                        <div className="form-group"><label className="form-label">Email *</label><input type="email" className="form-input" required value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} /></div>
+                                        <div className="form-group"><label className="form-label">Cover Letter</label><textarea className="form-textarea" placeholder="Why are you a great fit?" value={form.coverLetter} onChange={e => setForm({ ...form, coverLetter: e.target.value })}></textarea></div>
+                                    </div>
+                                    <div className="modal-footer"><button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>Cancel</button><button type="submit" className="btn btn-primary">Submit</button></div>
+                                </form>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        // SeekerDashboard Component  
+        const SeekerDashboard = ({ setCurrentPage }) => {
+            const applications = seekerApplications;
+            const getStatusBadge = (s) => { switch (s) { case 'pending': return 'status-pending'; case 'reviewed': return 'status-reviewed'; case 'accepted': return 'status-accepted'; default: return ''; } };
+            return (
+                <div className="dashboard">
+                    <div className="dashboard-header">
+                        <div className="container">
+                            <h1 className="dashboard-title">My Applications</h1>
+                            <p className="dashboard-subtitle">Track your job applications</p>
+                            <div className="dashboard-stats">
+                                <div className="dashboard-stat-card"><div className="dashboard-stat-value">{applications.length}</div><div className="dashboard-stat-label">Total</div></div>
+                                <div className="dashboard-stat-card"><div className="dashboard-stat-value">{applications.filter(a => a.status === 'pending').length}</div><div className="dashboard-stat-label">Pending</div></div>
+                                <div className="dashboard-stat-card"><div className="dashboard-stat-value">{applications.filter(a => a.status === 'reviewed').length}</div><div className="dashboard-stat-label">Reviewed</div></div>
+                                <div className="dashboard-stat-card"><div className="dashboard-stat-value">{applications.filter(a => a.status === 'accepted').length}</div><div className="dashboard-stat-label">Accepted</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="dashboard-content">
+                        <div className="container">
+                            <div className="dashboard-card">
+                                <div className="dashboard-card-header"><h2 className="dashboard-card-title">Applications</h2><button className="btn btn-primary btn-sm" onClick={() => setCurrentPage('jobs')}>Find Jobs</button></div>
+                                {applications.map(app => (
+                                    <div key={app.id} className="my-application-card">
+                                        <div className="my-application-header">
+                                            <div className="my-application-job"><div className="my-application-logo">{app.job.companyLogo}</div><div><h3 className="my-application-title">{app.job.title}</h3><p className="my-application-company">{app.job.company}</p></div></div>
+                                            <span className={`status-badge ${getStatusBadge(app.status)}`}>{app.status}</span>
+                                        </div>
+                                        <div className="my-application-footer"><span className="application-date">{app.job.salary}</span></div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // RecruiterDashboard Component
+        const RecruiterDashboard = ({ setCurrentPage }) => {
+            const [apps, setApps] = React.useState(applicationsDatabase);
+            const updateStatus = (id, status) => setApps(prev => prev.map(a => a.id === id ? { ...a, status } : a));
+            const getStatusBadge = (s) => { switch (s) { case 'pending': return 'status-pending'; case 'reviewed': return 'status-reviewed'; case 'accepted': return 'status-accepted'; default: return ''; } };
+            return (
+                <div className="dashboard">
+                    <div className="dashboard-header">
+                        <div className="container">
+                            <h1 className="dashboard-title">Recruiter Dashboard</h1>
+                            <p className="dashboard-subtitle">Manage jobs and applications</p>
+                            <div className="dashboard-stats">
+                                <div className="dashboard-stat-card"><div className="dashboard-stat-value">{recruiterJobs.length}</div><div className="dashboard-stat-label">Jobs Posted</div></div>
+                                <div className="dashboard-stat-card"><div className="dashboard-stat-value">{recruiterJobs.reduce((s, j) => s + j.recruiterStats.views, 0)}</div><div className="dashboard-stat-label">Total Views</div></div>
+                                <div className="dashboard-stat-card"><div className="dashboard-stat-value">{recruiterJobs.reduce((s, j) => s + j.recruiterStats.applications, 0)}</div><div className="dashboard-stat-label">Applications</div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="dashboard-content">
+                        <div className="container">
+                            <div className="dashboard-card">
+                                <div className="dashboard-card-header"><h2 className="dashboard-card-title">Applications</h2><button className="btn btn-primary btn-sm" onClick={() => setCurrentPage('post-job')}>Post Job</button></div>
+                                {apps.map(app => {
+                                    const job = jobsDatabase.find(j => j.id === app.jobId);
+                                    return (
+                                        <div key={app.id} className="application-card" style={{ padding: '20px', marginBottom: '12px', borderRadius: '12px' }}>
+                                            <div className="applicant-avatar">{app.applicantName.split(' ').map(n => n[0]).join('')}</div>
+                                            <div className="applicant-info" style={{ flex: 1 }}><div className="applicant-name">{app.applicantName}</div><div className="applicant-details">Applied for: {job?.title}</div></div>
+                                            <span className={`status-badge ${getStatusBadge(app.status)}`}>{app.status}</span>
+                                            <div style={{ marginLeft: '16px', display: 'flex', gap: '8px' }}>
+                                                {app.status === 'pending' && <><button className="btn btn-sm btn-ghost" onClick={() => updateStatus(app.id, 'reviewed')}>Review</button><button className="btn btn-sm btn-success" onClick={() => updateStatus(app.id, 'accepted')}>Accept</button></>}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // PostJob Component
+        const PostJob = ({ onJobPost, setCurrentPage }) => {
+            const [form, setForm] = React.useState({ title: '', location: '', type: 'Full-time', salaryMin: '', salaryMax: '', skills: '', description: '' });
+            const [success, setSuccess] = React.useState(false);
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                const newJob = { id: Date.now(), ...form, company: 'Your Company', companyLogo: 'YC', salary: `$${form.salaryMin}K - $${form.salaryMax}K`, skills: form.skills.split(',').map(s => s.trim()), requirements: ['Requirements here'], responsibilities: ['Responsibilities here'], benefits: ['Benefits here'], category: 'Engineering', experience: '3+ years', remote: true, posted: 'Just now', applicants: 0, status: 'active', badge: 'new' };
+                onJobPost(newJob);
+                setSuccess(true);
+                setTimeout(() => { setSuccess(false); setCurrentPage('dashboard'); }, 1500);
+            };
+            return (
+                <div className="dashboard">
+                    <div className="dashboard-header"><div className="container"><h1 className="dashboard-title">Post a New Job</h1><p className="dashboard-subtitle">Create a new job listing</p></div></div>
+                    <div className="dashboard-content">
+                        <div className="container" style={{ maxWidth: '700px' }}>
+                            <div className="dashboard-card">
+                                <form onSubmit={handleSubmit}>
+                                    <div className="form-group"><label className="form-label">Job Title *</label><input type="text" className="form-input" required value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} /></div>
+                                    <div className="form-row">
+                                        <div className="form-group"><label className="form-label">Location *</label><select className="form-select" required value={form.location} onChange={e => setForm({ ...form, location: e.target.value })}><option value="">Select</option>{locations.filter(l => l !== 'All Locations').map(l => <option key={l} value={l}>{l}</option>)}</select></div>
+                                        <div className="form-group"><label className="form-label">Type *</label><select className="form-select" value={form.type} onChange={e => setForm({ ...form, type: e.target.value })}>{jobTypes.filter(t => t !== 'All Types').map(t => <option key={t} value={t}>{t}</option>)}</select></div>
+                                    </div>
+                                    <div className="form-row">
+                                        <div className="form-group"><label className="form-label">Salary Min (K) *</label><input type="number" className="form-input" required value={form.salaryMin} onChange={e => setForm({ ...form, salaryMin: e.target.value })} /></div>
+                                        <div className="form-group"><label className="form-label">Salary Max (K) *</label><input type="number" className="form-input" required value={form.salaryMax} onChange={e => setForm({ ...form, salaryMax: e.target.value })} /></div>
+                                    </div>
+                                    <div className="form-group"><label className="form-label">Skills (comma-separated) *</label><input type="text" className="form-input" required placeholder="React, Node.js, TypeScript" value={form.skills} onChange={e => setForm({ ...form, skills: e.target.value })} /></div>
+                                    <div className="form-group"><label className="form-label">Description *</label><textarea className="form-textarea" required value={form.description} onChange={e => setForm({ ...form, description: e.target.value })}></textarea></div>
+                                    <div style={{ display: 'flex', gap: '16px', justifyContent: 'flex-end' }}><button type="button" className="btn btn-secondary" onClick={() => setCurrentPage('dashboard')}>Cancel</button><button type="submit" className="btn btn-primary">Post Job</button></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {success && <div className="toast-container"><div className="toast toast-success"><span className="toast-message">✓ Job posted!</span></div></div>}
+                </div>
+            );
+        };
+
+        // Footer Component
+        const Footer = () => (
+            <footer className="footer">
+                <div className="container">
+                    <div className="footer-grid">
+                        <div className="footer-brand">
+                            <div className="footer-logo"><svg viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#2563eb" /><path d="M12 14h16v3H12v-3zM12 20h12v3H12v-3zM12 26h16v3H12v-3z" fill="white" /></svg>JobConnect</div>
+                            <p className="footer-description">Connecting top talent with leading employers.</p>
+                        </div>
+                        <div><h4 className="footer-title">For Seekers</h4><nav className="footer-links"><a href="#" className="footer-link">Browse Jobs</a><a href="#" className="footer-link">Career Resources</a></nav></div>
+                        <div><h4 className="footer-title">For Employers</h4><nav className="footer-links"><a href="#" className="footer-link">Post a Job</a><a href="#" className="footer-link">Pricing</a></nav></div>
+                        <div><h4 className="footer-title">Company</h4><nav className="footer-links"><a href="#" className="footer-link">About</a><a href="#" className="footer-link">Contact</a></nav></div>
+                    </div>
+                    <div className="footer-bottom"><p className="footer-copyright">© 2024 JobConnect. All rights reserved.</p></div>
+                </div>
+            </footer>
+        );
+
+        // ==================== MAIN APP ====================
+        const App = () => {
+            const [userType, setUserType] = React.useState('seeker');
+            const [currentPage, setCurrentPage] = React.useState('home');
+            const [selectedJob, setSelectedJob] = React.useState(null);
+            const [jobs, setJobs] = React.useState(jobsDatabase);
+            const [filters, setFilters] = React.useState({});
+            const [toasts, setToasts] = React.useState([]);
+
+            // Apply theme based on user type
+            React.useEffect(() => {
+                if (userType === 'recruiter') {
+                    document.body.classList.add('theme-recruiter');
+                } else {
+                    document.body.classList.remove('theme-recruiter');
+                }
+            }, [userType]);
+
+            const showToast = (msg) => { const id = Date.now(); setToasts(p => [...p, { id, msg }]); setTimeout(() => setToasts(p => p.filter(t => t.id !== id)), 3000); };
+            const handleSearch = (f) => { setFilters(f); setCurrentPage('jobs'); };
+            const handleJobClick = (job) => { setSelectedJob(job); setCurrentPage('job-details'); };
+            const handleApply = () => showToast('Application submitted!');
+            const handleJobPost = (j) => setJobs(p => [j, ...p]);
+
+            const renderPage = () => {
+                switch (currentPage) {
+                    case 'home': return (<><Hero userType={userType} onSearch={handleSearch} setCurrentPage={setCurrentPage} /><section className="section"><div className="container"><div className="section-header"><h2 className="section-title">Featured Opportunities</h2></div><div className="jobs-grid">{jobs.slice(0, 6).map(j => <JobCard key={j.id} job={j} onClick={handleJobClick} />)}</div><div style={{ textAlign: 'center', marginTop: '48px' }}><button className="btn btn-primary btn-lg" onClick={() => setCurrentPage('jobs')}>View All Jobs →</button></div></div></section></>);
+                    case 'jobs': return <JobList jobs={jobs} onJobClick={handleJobClick} filters={filters} onFilterChange={setFilters} />;
+                    case 'job-details': return selectedJob && <JobDetails job={selectedJob} onBack={() => setCurrentPage('jobs')} userType={userType} onApply={handleApply} />;
+                    case 'dashboard': return userType === 'recruiter' ? <RecruiterDashboard setCurrentPage={setCurrentPage} /> : <SeekerDashboard setCurrentPage={setCurrentPage} />;
+                    case 'post-job': return <PostJob onJobPost={handleJobPost} setCurrentPage={setCurrentPage} />;
+                    default: return null;
+                }
+            };
+
+            return (
+                <>
+                    <Navbar userType={userType} setUserType={setUserType} currentPage={currentPage} setCurrentPage={setCurrentPage} />
+                    <main style={{ flex: 1 }}>{renderPage()}</main>
+                    <Footer />
+                    {toasts.length > 0 && <div className="toast-container">{toasts.map(t => <div key={t.id} className="toast toast-success"><span className="toast-message">✓ {t.msg}</span></div>)}</div>}
+                </>
+            );
+        };
+
+        // Render
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>
